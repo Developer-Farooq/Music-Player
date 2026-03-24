@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Music Player — Vanilla JS Demo</title>
+  <meta name="description"
+    content="A beginner-friendly web music player built with vanilla HTML5, CSS3, and JavaScript. No frameworks required." />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <header class="app-header">
+      <h1>🎧 <span>Music</span> Player</h1>
+    </header>
+
+    <section class="player-card">
+
+      <div class="album-art" id="album-art">🎵</div>
+
+      <div class="song-info">
+        <div class="title" id="song-title">—</div>
+        <div class="artist" id="song-artist">—</div>
+      </div>
+
+      <div class="progress-container">
+        <span class="time" id="current-time">0:00</span>
+        <div class="progress-bar" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="time" id="duration">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button id="btn-prev" aria-label="Previous track">⏮</button>
+        <button class="btn-play" id="btn-play" aria-label="Play or pause">▶</button>
+        <button id="btn-next" aria-label="Next track">⏭</button>
+      </div>
+
+      <div class="volume-container">
+        <span class="vol-icon">🔊</span>
+        <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="80" aria-label="Volume" />
+      </div>
+
+      <div class="upload-container">
+        <input type="file" id="file-input" accept="audio/*" multiple hidden />
+        <button id="btn-upload" aria-label="Add songs from device">📂 Add Songs from Device</button>
+      </div>
+    </section>
+
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search by title or category…" aria-label="Search songs" />
+    </div>
+
+    <section class="playlist-card">
+      <div class="playlist-header">Playlist</div>
+      <ul class="playlist" id="playlist">
+      </ul>
+    </section>
+
+  </div>
+
+  <audio id="audio" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
